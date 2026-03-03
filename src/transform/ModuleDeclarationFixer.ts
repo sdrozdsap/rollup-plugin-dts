@@ -10,12 +10,13 @@ export class RelativeModuleDeclarationFixer {
   private code: MagicString;
   private name: string;
 
-  constructor(fileName: string, code: MagicString, sourcemap: boolean, name?: string) {
+  constructor(fileName: string, code: MagicString | string, sourcemap: boolean, name?: string) {
+    const rawCode = typeof code === "string" ? code : code.toString();
     this.sourcemap = sourcemap;
     this.DEBUG = !!process.env.DTS_EXPORTS_FIXER_DEBUG;
     this.relativeModuleDeclarations = [];
-    this.source = parse(fileName, code.toString());
-    this.code = code;
+    this.source = parse(fileName, rawCode);
+    this.code = new MagicString(rawCode);
     this.name = name || "./index";
   }
 
